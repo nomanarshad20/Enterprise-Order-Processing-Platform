@@ -1,0 +1,18 @@
+<mat-toolbar color="primary">
+  <span>Enterprise Order Processing Platform</span>
+  <span class="toolbar-spacer"></span>
+  <mat-form-field appearance="outline" style="width:180px;margin-top:18px">
+    <mat-label>Tenant</mat-label>
+    <input matInput [(ngModel)]="tenantId" (change)="saveTenant()">
+  </mat-form-field>
+</mat-toolbar>
+<mat-sidenav-container class="main-shell">
+  <mat-sidenav mode="side" opened class="side-nav">
+    <mat-nav-list>
+      <a mat-list-item *ngFor="let item of nav" [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact:item.route === '/'}">
+        <mat-icon matListIcon>{{item.icon}}</mat-icon><span>{{item.label}}</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content class="content"><router-outlet></router-outlet></mat-sidenav-content>
+</mat-sidenav-container>

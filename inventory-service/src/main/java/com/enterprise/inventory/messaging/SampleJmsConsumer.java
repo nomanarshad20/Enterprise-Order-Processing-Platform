@@ -1,0 +1,1 @@
+package com.enterprise.inventory.messaging; import org.springframework.jms.annotation.JmsListener;import org.springframework.stereotype.Component; @Component public class SampleJmsConsumer{@JmsListener(destination="order.created") public void consume(String message){System.out.println("inventory-service received: "+message);}}

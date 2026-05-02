@@ -1,0 +1,1 @@
+package com.enterprise.invoice.messaging; import org.springframework.jms.annotation.JmsListener;import org.springframework.stereotype.Component; @Component public class SampleJmsConsumer{@JmsListener(destination="invoice.requested") public void consume(String message){System.out.println("invoice-service received: "+message);}}

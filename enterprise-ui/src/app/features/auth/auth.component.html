@@ -1,0 +1,7 @@
+<div class="page"><h1 class="page-title">Auth Service</h1><p class="page-subtitle">Register, login, store demo token, and validate token through Gateway.</p>
+  <div class="card"><form [formGroup]="form" class="form-grid">
+    <mat-form-field appearance="outline"><mat-label>Email</mat-label><input matInput formControlName="email"></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Password</mat-label><input matInput formControlName="password" type="password"></mat-form-field>
+  </form><div class="actions"><button mat-raised-button color="primary" (click)="register()">Register</button><button mat-raised-button color="accent" (click)="login()">Login</button><button mat-button (click)="validate()">Validate Token</button></div></div>
+  <div class="card" *ngIf="result"><h3>Response</h3><pre>{{result | json}}</pre></div><div class="card error" *ngIf="error">{{error}}</div>
+</div>

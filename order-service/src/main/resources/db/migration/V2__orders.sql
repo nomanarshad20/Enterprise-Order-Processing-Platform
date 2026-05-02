@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS orders (id BIGSERIAL PRIMARY KEY, tenant_id VARCHAR(80), customer_id BIGINT, total_amount NUMERIC(19,2), status VARCHAR(50), idempotency_key VARCHAR(200), created_at TIMESTAMP); CREATE UNIQUE INDEX IF NOT EXISTS ux_order_idem ON orders(tenant_id,idempotency_key);

@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS customers (id BIGSERIAL PRIMARY KEY, tenant_id VARCHAR(80), first_name VARCHAR(120), last_name VARCHAR(120), email VARCHAR(180), phone VARCHAR(50), status VARCHAR(40), created_at TIMESTAMP, updated_at TIMESTAMP); CREATE INDEX IF NOT EXISTS idx_customers_tenant ON customers(tenant_id);

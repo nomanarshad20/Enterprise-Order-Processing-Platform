@@ -1,0 +1,20 @@
+<div class="page">
+  <h1 class="page-title">System Dashboard</h1>
+  <p class="page-subtitle">Monitor gateway routes and backend service availability from one Angular UI.</p>
+  <div class="grid">
+    <div class="card"><div class="muted">Services Up</div><div class="metric success">{{count('UP')}}</div></div>
+    <div class="card"><div class="muted">Services Down</div><div class="metric error">{{count('DOWN')}}</div></div>
+    <div class="card"><div class="muted">Gateway Base</div><div class="metric">/api/v1</div></div>
+  </div>
+  <div class="card">
+    <div class="actions"><button mat-raised-button color="primary" (click)="refresh()">Refresh Status</button></div><br>
+    <table mat-table [dataSource]="statuses">
+      <ng-container matColumnDef="service"><th mat-header-cell *matHeaderCellDef>Service</th><td mat-cell *matCellDef="let row">{{row.service}}</td></ng-container>
+      <ng-container matColumnDef="route"><th mat-header-cell *matHeaderCellDef>API Route</th><td mat-cell *matCellDef="let row">{{row.route}}</td></ng-container>
+      <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Status</th><td mat-cell *matCellDef="let row"><span class="status-pill" [class.success]="row.status==='UP'" [class.error]="row.status==='DOWN'">{{row.status}}</span></td></ng-container>
+      <ng-container matColumnDef="message"><th mat-header-cell *matHeaderCellDef>Message</th><td mat-cell *matCellDef="let row">{{row.message}}</td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="['service','route','status','message']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['service','route','status','message'];"></tr>
+    </table>
+  </div>
+</div>

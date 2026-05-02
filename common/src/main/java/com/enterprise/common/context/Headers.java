@@ -1,0 +1,1 @@
+package com.enterprise.common.context; public final class Headers{private Headers(){} public static final String CORRELATION_ID="X-Correlation-ID"; public static final String USER_ID="X-User-ID"; public static final String TENANT_ID="X-Tenant-ID"; public static final String ROLES="X-Roles"; public static final String IDEMPOTENCY_KEY="Idempotency-Key";}

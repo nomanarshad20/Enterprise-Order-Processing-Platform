@@ -1,0 +1,1 @@
+package com.enterprise.common.event; import java.time.LocalDateTime; public record EventEnvelope<T>(String eventId,String eventType,String eventVersion,String correlationId,String tenantId,String sourceService,LocalDateTime occurredAt,T payload){}

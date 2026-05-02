@@ -1,0 +1,1 @@
+package com.enterprise.audit.messaging; import org.springframework.jms.annotation.JmsListener;import org.springframework.stereotype.Component; @Component public class SampleJmsConsumer{@JmsListener(destination="audit.event") public void consume(String message){System.out.println("audit-service received: "+message);}}

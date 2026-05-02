@@ -1,0 +1,81 @@
+services:
+  service-registry:
+    build: ./service-registry
+    ports: ["8761:8761"]
+  artemis:
+    image: apache/activemq-artemis:latest-alpine
+    environment: { ARTEMIS_USER: admin, ARTEMIS_PASSWORD: admin, ANONYMOUS_LOGIN: "false" }
+    ports: ["61616:61616", "8161:8161"]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  auth-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: auth_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+  customer-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: customer_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+  order-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: order_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+  inventory-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: inventory_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+  payment-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: payment_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+  invoice-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: invoice_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+  notification-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: notification_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+  audit-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: audit_db, POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres }
+  api-gateway:
+    build: ./api-gateway
+    ports: ["8080:8080"]
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, REDIS_HOST: redis }
+    depends_on: [service-registry, redis]
+  auth-service:
+    build: ./auth-service
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, DB_URL: jdbc:postgresql://auth-db:5432/auth_db, ARTEMIS_BROKER_URL: tcp://artemis:61616 }
+    depends_on: [service-registry, auth-db, artemis]
+  customer-service:
+    build: ./customer-service
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, DB_URL: jdbc:postgresql://customer-db:5432/customer_db, ARTEMIS_BROKER_URL: tcp://artemis:61616 }
+    depends_on: [service-registry, customer-db, artemis]
+  order-service:
+    build: ./order-service
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, DB_URL: jdbc:postgresql://order-db:5432/order_db, ARTEMIS_BROKER_URL: tcp://artemis:61616 }
+    depends_on: [service-registry, order-db, artemis, customer-service]
+  inventory-service:
+    build: ./inventory-service
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, DB_URL: jdbc:postgresql://inventory-db:5432/inventory_db, ARTEMIS_BROKER_URL: tcp://artemis:61616 }
+    depends_on: [service-registry, inventory-db, artemis]
+  payment-service:
+    build: ./payment-service
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, DB_URL: jdbc:postgresql://payment-db:5432/payment_db, ARTEMIS_BROKER_URL: tcp://artemis:61616 }
+    depends_on: [service-registry, payment-db, artemis]
+  invoice-service:
+    build: ./invoice-service
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, DB_URL: jdbc:postgresql://invoice-db:5432/invoice_db, ARTEMIS_BROKER_URL: tcp://artemis:61616 }
+    depends_on: [service-registry, invoice-db, artemis]
+  notification-service:
+    build: ./notification-service
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, DB_URL: jdbc:postgresql://notification-db:5432/notification_db, ARTEMIS_BROKER_URL: tcp://artemis:61616 }
+    depends_on: [service-registry, notification-db, artemis]
+  audit-service:
+    build: ./audit-service
+    environment: { EUREKA_URL: http://service-registry:8761/eureka, DB_URL: jdbc:postgresql://audit-db:5432/audit_db, ARTEMIS_BROKER_URL: tcp://artemis:61616 }
+    depends_on: [service-registry, audit-db, artemis]
+  nginx:
+    image: nginx:alpine
+    ports: ["80:80"]
+    volumes: ["./nginx/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: [api-gateway]
+  enterprise-ui:
+    build: ./enterprise-ui
+    ports: ["4200:80"]
+    depends_on: [api-gateway]

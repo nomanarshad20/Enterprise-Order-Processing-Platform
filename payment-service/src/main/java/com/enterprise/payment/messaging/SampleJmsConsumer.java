@@ -1,0 +1,1 @@
+package com.enterprise.payment.messaging; import org.springframework.jms.annotation.JmsListener;import org.springframework.stereotype.Component; @Component public class SampleJmsConsumer{@JmsListener(destination="payment.requested") public void consume(String message){System.out.println("payment-service received: "+message);}}

@@ -1,0 +1,1 @@
+package com.enterprise.notification.messaging; import org.springframework.jms.annotation.JmsListener;import org.springframework.stereotype.Component; @Component public class SampleJmsConsumer{@JmsListener(destination="notification.requested") public void consume(String message){System.out.println("notification-service received: "+message);}}
